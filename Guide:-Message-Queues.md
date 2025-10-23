@@ -1,8 +1,8 @@
 ## Contents
 
-1. [Requirements](https://github.com/melosso/trignis/wiki/message-queues#platform-specific-configuration)
-2. [Quick Start](https://github.com/melosso/trignis/wiki/message-queues#quick-start)
-3. [Platform Specifics](https://github.com/melosso/trignis/wiki/message-queues#platform-specific-configuration)
+1. [Requirements](#platform-specific-configuration)
+2. [Quick Start](#quick-start)
+3. [Platform Specifics](https#platform-specific-configuration)
 
 ## Guide
 
@@ -682,7 +682,7 @@ Now that you have message queues set up:
 4. **Test failover**: Simulate failures and verify circuit breakers work
 5. **Document**: Write runbooks for your team
 
-**Need help?** Check the [main README](README.md) or open an issue on GitHub.
+**Need help?** Check the [main README](https://github.com/melosso/trignis/README.md) or open an issue on GitHub.
 
 ## Additional Resources
 
