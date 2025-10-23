@@ -1,5 +1,11 @@
 ## Contents
 
+1. [Requirements](https://github.com/melosso/trignis/wiki/message-queues#platform-specific-configuration)
+2. [Quick Start](https://github.com/melosso/trignis/wiki/message-queues#quick-start)
+3. [Platform Specifics](https://github.com/melosso/trignis/wiki/message-queues#platform-specific-configuration)
+
+## Guide
+
 Stream your SQL Server changes to any message queue platform. This guide shows you how to set up real-time database change notifications using RabbitMQ, Azure Service Bus, or AWS SQS.
 
 ## Why Use Message Queues?
