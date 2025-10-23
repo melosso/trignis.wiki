@@ -695,36 +695,6 @@ Then restart Trignis and check `log/trignis-*.log` for detailed HTTP request/res
 }
 ```
 
-### Password Encryption
-
-Protect sensitive credentials using encrypted passwords:
-
-```bash
-# Encrypt a password
-TrignisBackgroundService.bat encrypt "my-secret-password"
-# Output: PWENC:ABC123XYZ...
-```
-
-Then use in configuration:
-```json
-{
-  "Auth": {
-    "Type": "Basic",
-    "Username": "trignis",
-    "Password": "PWENC:ABC123XYZ..."
-  }
-}
-```
-
-**Supported fields:**
-- `Password` (Basic Auth)
-- `Token` (Bearer)
-- `ApiKey` (ApiKey)
-- `ClientSecret` (OAuth2)
-- Any custom header value
-
----
-
 ## Monitoring Production Systems
 
 ### Health Check Endpoints
@@ -908,24 +878,16 @@ Your endpoint should respond as quickly as possible. If processing takes time, r
 
 ### Use HTTPS Always
 
-```json
-{
-  "Url": "https://api.example.com/changes"  // ✓ Good
-}
-```
+Make sure to always use encrypted URLs.
 
 ```json
 {
+  "Url": "https://api.example.com/changes"  // ✓ Good
   "Url": "http://api.example.com/changes"   // ✗ Bad (except localhost)
 }
 ```
 
-**Your Endpoint:**
-- Check for the `X-Trignis-Secret` header in incoming requests
-- Reject requests with missing or incorrect secret values
-- Return HTTP 403 Forbidden for unauthorized requests
-
-### Implement Rate Limiting
+### Rate Limiting
 
 Protect your endpoint from excessive requests by configuring rate limits on your web server or API gateway. Consider:
 - Limiting requests per minute from the Trignis server IP
